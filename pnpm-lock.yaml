@@ -78,8 +78,8 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1(prettier-plugin-svelte@4.2.0(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.77.0)))(prettier@3.10.3)
       riverrun-ui:
-        specifier: ^0.1.0-alpha.1
-        version: 0.1.0-alpha.1
+        specifier: ^0.1.0-alpha.2
+        version: 0.1.0-alpha.2
       svelte:
         specifier: ^5.60.2
         version: 5.63.0(@typescript-eslint/types@8.77.0)
@@ -2487,8 +2487,8 @@ packages:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
     engines: {node: '>=0.10.0'}
 
-  riverrun-ui@0.1.0-alpha.1:
-    resolution: {integrity: sha512-s9jeASBSq9HH9L3zqIM39fOj3vqyePUhCp381xfxh2vULBkdov6JmrF8c65QPYqZLkAIVSZZ8prq50KBV1GwyQ==}
+  riverrun-ui@0.1.0-alpha.2:
+    resolution: {integrity: sha512-lbaE69WbpOOeaKfegaRXVsd0lDws7yib0ZudM121zrIOJ/cSI/xpT/nXSqA6vm95a/JjRUUgrI7ZNzrKR6OQ0A==}
 
   rolldown@1.5.1:
     resolution: {integrity: sha512-KWyt0TfYKmhdnGQk1+fXT2KWrH6bwdBL3hbUk4or2hA5NO3pVaKSY4905CwzntZi1pXIp9tcKNazviqlm0JAwQ==}
@@ -6997,7 +6997,7 @@ snapshots:
 
   require-directory@2.1.1: {}
 
-  riverrun-ui@0.1.0-alpha.1:
+  riverrun-ui@0.1.0-alpha.2:
     dependencies:
       '@lit/context': 1.1.6
       '@rdfjs/data-model': 2.1.2

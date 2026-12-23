@@ -24,6 +24,7 @@
 	<riverrun-image
 		term={card}
 		altPredicates={[]}
+		loading="lazy"
 		style:view-transition-name={transitioningCard() === card.value ? 'card-image' : undefined}
 	></riverrun-image>
 	<span class="font-display text-stone-900">
