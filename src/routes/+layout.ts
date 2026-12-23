@@ -1,4 +1,6 @@
 export const ssr = false;
+// Prerender every route (it's all jsut static data anyway).
+export const prerender = true;
 
 import { error } from '@sveltejs/kit';
 import { isDeck } from '#lib/decks.ts';
