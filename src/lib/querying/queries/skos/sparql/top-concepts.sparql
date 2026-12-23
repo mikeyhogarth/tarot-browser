@@ -1,0 +1,9 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# ?scheme is bound by the caller (via Comunica's initialBindings).
+
+SELECT DISTINCT ?concept WHERE {
+    ?concept skos:topConceptOf ?scheme ;
+             skos:prefLabel ?label .
+}
+ORDER BY ?label

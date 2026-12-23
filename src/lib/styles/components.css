@@ -1,0 +1,93 @@
+/*
+ * Styles for riverrun components. In order of preference:
+ *
+ * 1. riverrun's CSS variables, for anything they cover
+ * 2. ordinary classes on the component itself, for anything that is inherited
+ * 3. CSS parts and the @apply directive, for the rest
+ */
+
+:root {
+	--riverrun-accent: var(--color-red-800);
+	--riverrun-link-weight: var(--font-weight-bold);
+	--riverrun-link-decoration: none;
+	--riverrun-muted-color: var(--color-stone-600);
+	--riverrun-header-weight: var(--font-weight-semibold);
+	--riverrun-predicate-weight: var(--font-weight-medium);
+	--riverrun-surface: var(--color-stone-200);
+	--riverrun-border: 1px solid var(--color-stone-300);
+	--riverrun-toggle-color: var(--riverrun-accent);
+}
+
+/* links, both riverrun's and the app's own */
+*::part(link),
+main a,
+footer a {
+	@apply decoration-2 underline-offset-2;
+}
+
+main a,
+footer a {
+	@apply font-(--riverrun-link-weight) text-(--riverrun-accent) no-underline hover:underline;
+}
+
+/*
+tables
+*/
+riverrun-quad-table,
+riverrun-bindings-table {
+	@apply text-sm text-stone-700;
+}
+riverrun-quad-table::part(table),
+riverrun-bindings-table::part(table) {
+	@apply w-full;
+}
+riverrun-quad-table::part(header-cell),
+riverrun-bindings-table::part(header-cell) {
+	@apply text-base tracking-wide [font-variant-caps:small-caps];
+}
+riverrun-quad-table::part(cell),
+riverrun-bindings-table::part(cell) {
+	@apply px-3 py-2;
+}
+
+/*
+riverrun-resource-description
+*/
+riverrun-resource-description {
+	@apply text-base text-stone-800;
+}
+riverrun-resource-description::part(predicate) {
+	@apply tracking-wide [font-variant-caps:small-caps];
+}
+
+/*
+riverrun-tree-view
+*/
+riverrun-tree-view {
+	--riverrun-toggle-size: 1.25rem;
+	@apply text-sm;
+}
+
+/*
+riverrun-image
+*/
+riverrun-image {
+	--riverrun-radius: var(--radius-sm);
+}
+riverrun-image::part(image) {
+	@apply w-full max-w-xs opacity-0 shadow-md transition-opacity duration-300 ease-in-out motion-reduce:transition-none md:w-72;
+}
+
+/* fade in once the image has loaded */
+riverrun-image::part(loaded) {
+	@apply opacity-100;
+}
+
+/* thumbnails on the home page: fill the grid cell at a consistent card shape */
+.card-tile riverrun-image {
+	--riverrun-radius: var(--radius-xs);
+	@apply block w-full;
+}
+.card-tile riverrun-image::part(image) {
+	@apply aspect-7/12 w-full max-w-none object-cover shadow-none md:w-full;
+}

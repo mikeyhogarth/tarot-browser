@@ -1,0 +1,6 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# skos:related is symmetric, but only stated on one of the two concepts.
+
+CONSTRUCT { ?a skos:related ?b }
+WHERE { ?b skos:related ?a . }

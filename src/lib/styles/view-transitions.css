@@ -1,0 +1,25 @@
+/* Crossfade between pages. The card image is the exception: it morphs from tile to card page (see lib/viewTransition.svelte.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 300ms;
+	animation-timing-function: ease-in-out;
+}
+
+/* capture images at full opacity rather than mid-fade */
+:root:active-view-transition riverrun-image::part(image) {
+	transition: none;
+	opacity: 1;
+}
+
+::view-transition-group(card-image) {
+	animation-duration: 400ms;
+	animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(root),
+	::view-transition-new(root),
+	::view-transition-group(card-image) {
+		animation: none;
+	}
+}

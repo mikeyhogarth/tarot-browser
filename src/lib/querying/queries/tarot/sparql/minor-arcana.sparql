@@ -1,0 +1,13 @@
+PREFIX tarot: <https://w3id.org/taro/ontology#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+
+# Every card that belongs to a suit, with its suit: suits in label order,
+# cards in numerical order.
+
+SELECT DISTINCT ?suit ?card WHERE {
+    ?card a tarot:TarotCard ;
+          tarot:hasSuit ?suit .
+    OPTIONAL { ?suit skos:prefLabel ?label FILTER(langMatches(lang(?label), "en")) }
+    OPTIONAL { ?card tarot:hasCardNumber ?n }
+}
+ORDER BY ?label ?suit ?n

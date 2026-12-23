@@ -1,0 +1,8 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX tarot: <https://w3id.org/taro/ontology#>
+
+# A kind of card (Major Arcana, Cups, Court card…) is not an instance of anything
+# the site has a page for, so say what it is: a class, listing the cards of that kind.
+
+CONSTRUCT { ?kind a rdfs:Class }
+WHERE { ?kind rdfs:subClassOf+ tarot:TarotCard . }

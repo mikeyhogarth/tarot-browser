@@ -1,0 +1,20 @@
+PREFIX tarot: <https://w3id.org/taro/ontology#>
+
+# ?term is bound by the caller (via Comunica's initialBindings).
+#
+# The intention of this query is that it finds all
+# cards "related to" a particular attribute either via
+# being directly related to a term or by being a
+# subclass of that term.
+#
+# Only actual cards qualify: the ontology itself points at
+# classes (e.g. tarot:hasSuit rdfs:domain tarot:MinorArcanaCard).
+
+SELECT DISTINCT ?card WHERE {
+    ?card a tarot:TarotCard .
+    { ?card a ?term . }
+    UNION
+    { ?card ?p ?term . }
+    OPTIONAL { ?card tarot:hasCardNumber ?n }
+}
+ORDER BY ?n

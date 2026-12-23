@@ -1,0 +1,10 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Every class a resource is an instance of, through rdfs:subClassOf: an
+# instance of Court card is also an instance of Minor Arcana card.
+
+CONSTRUCT { ?resource a ?class }
+WHERE {
+    ?resource a ?direct .
+    ?direct rdfs:subClassOf* ?class .
+}

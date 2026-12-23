@@ -1,0 +1,9 @@
+PREFIX tarot: <https://w3id.org/taro/ontology#>
+
+# What a deck says about itself (its name, description…), without its cards.
+
+CONSTRUCT { ?deck ?p ?o }
+WHERE {
+    ?deck a tarot:Deck ;
+          ?p ?o .
+}

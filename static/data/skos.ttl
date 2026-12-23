@@ -1,0 +1,28 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Labels for the SKOS terms we display.
+
+skos:prefLabel a rdf:Property ;
+    rdfs:subPropertyOf rdfs:label ;
+    rdfs:label "preferred label" ;
+    rdfs:comment "The preferred lexical label of a concept." .
+
+skos:altLabel a rdf:Property ;
+    rdfs:label "alternative label" ;
+    rdfs:comment "An alternative label for a concept." .
+
+skos:broader a rdf:Property ;
+    rdfs:label "broader" ;
+    rdfs:comment "A more general concept." .
+
+skos:narrower a rdf:Property ;
+    rdfs:label "narrower" ;
+    rdfs:comment "A more specific concept." ;
+    owl:inverseOf skos:broader .
+
+skos:related a rdf:Property ;
+    rdfs:label "related" ;
+    rdfs:comment "An associated concept outside the same hierarchy." .

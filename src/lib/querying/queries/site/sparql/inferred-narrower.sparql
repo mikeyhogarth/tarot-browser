@@ -1,0 +1,6 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# skos:narrower is only stated through its inverse, skos:broader.
+
+CONSTRUCT { ?concept skos:narrower ?narrower }
+WHERE { ?narrower skos:broader ?concept . }

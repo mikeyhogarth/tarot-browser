@@ -1,0 +1,10 @@
+PREFIX tarot: <https://w3id.org/taro/ontology#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+
+# ?symbol is bound by the caller (via Comunica's initialBindings).
+
+SELECT DISTINCT ?card WHERE {
+    ?card tarot:depictsSymbol/skos:broader* ?symbol .
+    OPTIONAL { ?card tarot:hasCardNumber ?n }
+}
+ORDER BY ?n
