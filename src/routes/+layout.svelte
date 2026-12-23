@@ -3,6 +3,7 @@
 	import 'riverrun-ui';
 	import 'riverrun-ui/variables.css';
 
+	import { onMount } from 'svelte';
 	import type { LayoutProps } from './$types';
 	import type { TermDisplayOptions } from 'riverrun-ui';
 	import { Nav, pageFor } from '#lib';
@@ -16,6 +17,9 @@
 	let { children, data }: LayoutProps = $props();
 
 	onNavigate(onNavigateTransition);
+
+	// the spinner from app.html
+	onMount(() => document.getElementById('loading')?.remove());
 
 	const termDisplayOptions: TermDisplayOptions = $derived({
 		language: 'en',

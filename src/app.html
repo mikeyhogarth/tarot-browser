@@ -10,9 +10,44 @@
 			rel="stylesheet"
 			href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Quintessential&display=swap"
 		/>
+		<style>
+			#loading {
+				display: flex;
+				min-height: 100vh;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 1rem;
+				color: #82181a;
+				font-family: 'EB Garamond', Georgia, serif;
+				font-size: 1.25rem;
+			}
+			#loading::before {
+				content: '';
+				width: 3rem;
+				height: 3rem;
+				border: 0.3rem solid #d08700;
+				border-top-color: #82181a;
+				border-radius: 50%;
+				animation: loading-spin 1s linear infinite;
+			}
+			@keyframes loading-spin {
+				to {
+					transform: rotate(1turn);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#loading::before {
+					animation: none;
+				}
+			}
+		</style>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">%sveltekit.body%</div>
+		<div style="display: contents">
+			<div id="loading" role="status">Loading…</div>
+			%sveltekit.body%
+		</div>
 	</body>
 </html>
