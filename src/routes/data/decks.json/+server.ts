@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { getDeckDescriptions } from '#lib/server/snapshot.ts';
+import { getDeckDescriptions } from '#lib/server/prebuild.ts';
 
 export const prerender = true;
 

@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import N3 from 'n3';
 import { DECKS, isDeck } from '#lib/decks.ts';
-import { buildStore } from '#lib/server/snapshot.ts';
+import { buildStore } from '#lib/server/prebuild.ts';
 
 export const prerender = true;
 

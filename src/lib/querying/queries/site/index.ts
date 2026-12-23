@@ -25,7 +25,7 @@ const stores = new Map<string, Promise<N3.Store>>();
 /**
  * Everything the site knows about a deck (by URL slug; the default deck if omitted), as one store to
  * hand to a `riverrun-quad-provider` at the root. The data is prepared at build time (see
- * `#lib/server/snapshot.ts`). Loaded once per deck; a failed load is retried on the next call.
+ * `#lib/server/prebuild.ts`).
  */
 export const getQuadStore = (slug: string = DEFAULT_DECK): Promise<N3.Store> => {
 	let store = stores.get(slug);
