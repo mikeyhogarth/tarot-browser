@@ -54,7 +54,9 @@
 			Made with ♥ by Mikey and Laura using <a href="https://github.com/mikeyhogarth/riverrun-ui">
 				riverrun-ui
 			</a>
-			and the <a href="https://mikeyhogarth.github.io/tarot-ontology/">TAR-O dataset</a>.
+			and the <a href="https://mikeyhogarth.github.io/tarot-ontology/">TAR-O dataset</a>. 
+			<br />
+			<a href="https://github.com/mikeyhogarth/tarot-browser">Source code</a> available on github.
 		</p>
 	</footer>
 </div>

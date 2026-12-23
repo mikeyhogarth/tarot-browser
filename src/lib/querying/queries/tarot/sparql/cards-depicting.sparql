@@ -3,8 +3,13 @@ PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 
 # ?symbol is bound by the caller (via Comunica's initialBindings).
 
+# Cards depicting the symbol itself, or anything narrower than it.
+# Note that this is a bit more verbose than it has to be due to a bug in comunica 5.6.1 (re-test
+# later on)
 SELECT DISTINCT ?card WHERE {
-    ?card tarot:depictsSymbol/skos:broader* ?symbol .
+    { ?card tarot:depictsSymbol ?symbol }
+    UNION
+    { ?card tarot:depictsSymbol/skos:broader+ ?symbol }
     OPTIONAL { ?card tarot:hasCardNumber ?n }
 }
 ORDER BY ?n

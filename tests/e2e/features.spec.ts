@@ -82,7 +82,20 @@ test('includes cards depicting anything narrower than the symbol', async ({ page
 	await expect(page.locator('a.card-tile').first()).toHaveText('The Fool');
 });
 
-test('lists only cards, not the ontology terms that mention the class', async ({ page }) => {
+test('follows a symbol to its broader symbol when clicked', async ({ page }) => {
+	// Start from the home page: the hang depended on which queries had already run.
+	await page.goto('/');
+	await page.getByRole('link', { name: 'The Fool' }).click();
+	await page.getByRole('link', { name: 'Knapsack' }).click();
+	await expect(page.locator('a.card-tile')).toHaveCount(1);
+
+	await page.locator('main').getByRole('link', { name: 'Container', exact: true }).click();
+
+	await expect(page).toHaveURL(/Container$/);
+	await expect(page.locator('a.card-tile')).toHaveCount(19);
+});
+
+test('lists only cards, not the ontology terms that mention the class',async ({ page }) => {
 	await page.goto(iriPage('/decks/rws/cards', 'https://w3id.org/taro/ontology#MinorArcanaCard'));
 
 	await expect(page.locator('a.card-tile')).toHaveCount(56);
