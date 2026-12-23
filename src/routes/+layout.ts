@@ -1,7 +1,7 @@
 export const ssr = false;
 
 import { error } from '@sveltejs/kit';
-import { isDeck } from '#lib/querying/engine.ts';
+import { isDeck } from '#lib/decks.ts';
 import { getQuadStore } from '#lib/querying/queries/site/index.ts';
 
 export async function load({ params }) {

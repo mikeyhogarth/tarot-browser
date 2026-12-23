@@ -3,7 +3,7 @@ import type { DatasetCore, NamedNode, Term } from '@rdfjs/types';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
 import type { ResolvedPathname, RouteId } from '$app/types';
-import { DEFAULT_DECK } from '#lib/querying/engine.ts';
+import { DEFAULT_DECK } from '#lib/decks.ts';
 import { RDF } from '#lib/vocabs/rdf.ts';
 import { RDFS } from '#lib/vocabs/rdfs.ts';
 import { TAROT } from '#lib/vocabs/tarot.ts';
