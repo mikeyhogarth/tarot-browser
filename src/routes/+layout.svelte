@@ -35,7 +35,7 @@
 <div class="parchment flex min-h-screen flex-col text-stone-900 antialiased">
 	<header class="border-b-4 border-double border-yellow-600 bg-red-900">
 		<div
-			class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8"
+			class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-4 sm:flex-row sm:flex-wrap sm:justify-between sm:px-6 lg:px-8"
 		>
 			<a
 				href={resolve('/decks/[deck]', { deck: currentDeck() })}
@@ -58,7 +58,7 @@
 			Made with ♥ by Mikey and Laura using <a href="https://github.com/mikeyhogarth/riverrun-ui">
 				riverrun-ui
 			</a>
-			and the <a href="https://mikeyhogarth.github.io/tarot-ontology/">TAR-O dataset</a>. 
+			and the <a href="https://mikeyhogarth.github.io/tarot-ontology/">TAR-O dataset</a>.
 			<br />
 			<a href="https://github.com/mikeyhogarth/tarot-browser">Source code</a> available on github.
 		</p>
