@@ -95,7 +95,7 @@ test('follows a symbol to its broader symbol when clicked', async ({ page }) => 
 	await expect(page.locator('a.card-tile')).toHaveCount(19);
 });
 
-test('lists only cards, not the ontology terms that mention the class',async ({ page }) => {
+test('lists only cards, not the ontology terms that mention the class', async ({ page }) => {
 	await page.goto(iriPage('/decks/rws/cards', 'https://w3id.org/taro/ontology#MinorArcanaCard'));
 
 	await expect(page.locator('a.card-tile')).toHaveCount(56);

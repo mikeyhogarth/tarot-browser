@@ -22,7 +22,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Note the "404.html" here is just the github pages convention for 
+			// Note the "404.html" here is just the github pages convention for
 			// static sites.
 			adapter: adapter({ fallback: '404.html' }),
 			prerender: { entries: ['*', ...deckPages] },

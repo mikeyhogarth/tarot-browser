@@ -25,7 +25,7 @@
 <nav aria-label="Main" class={[className]} {...rest}>
 	<ul class="flex flex-wrap items-center justify-center gap-1">
 		{#each links as { href, label } (href)}
-			{@const isActive = page.url.pathname === href}
+			{const isActive = $derived(page.url.pathname === href)}
 			<li>
 				<a
 					{href}
