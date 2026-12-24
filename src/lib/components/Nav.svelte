@@ -13,7 +13,7 @@
 	const deck = $derived(currentDeck());
 	const links = $derived([
 		{ href: resolve('/decks/[deck]', { deck }), label: 'Home' },
-		{ href: resolve('/decks/[deck]/symbols', { deck }), label: 'Symbol Browser' },
+		{ href: resolve('/decks/[deck]/symbols', { deck }), label: 'Symbols' },
 		{ href: resolve('/decks'), label: 'Decks' }
 	]);
 
